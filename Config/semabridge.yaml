@@ -1,0 +1,40 @@
+project_name: lan
+source:
+  type: fabric
+  identity_id: c505f63e-bb85-439a-be22-d7bcbde8a8cc
+  workspace_id: d6e5bfe7-c544-4474-ac3b-ddce9a02e712
+  workspace: semabridge
+  models:
+    - annual
+targets:
+  - type: snowflake
+mappings:
+  - source: annual
+    target: ANNUAL
+    type: table
+    columns:
+      - source: id
+        target: ID
+        type: integer
+        primary_key: true
+      - source: name
+        target: NAME
+        type: string
+      - source: created_at
+        target: CREATED_AT
+        type: timestamp
+      - source: updated_at
+        target: UPDATED_AT
+        type: timestamp
+ui:
+  intermediate_format: osi
+  editor_mode: form
+  output_format: osi
+selection:
+  model_ids:
+    - a3eb7be8-2df8-482b-872b-9d661659895a
+options:
+  auto_relationships: true
+  generate_descriptions: true
+target:
+  type: snowflake
